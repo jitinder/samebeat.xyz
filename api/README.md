@@ -1,21 +1,15 @@
-```txt
-npm install
-npm run dev
-```
+# SameBeat API
 
-```txt
-npm run deploy
-```
+This package is an API that exposes functionality for SameBeat. It is isolated to allow anyone else to use SameBeat's functionality outside the core WebApp.
 
-[For generating/synchronizing types based on your Worker configuration run](https://developers.cloudflare.com/workers/wrangler/commands/#types):
+It is a Hono server that uses:
+- zod for validation and OpenAPI spec generation
+- Scalar for visually impressive and helpful API docs
 
-```txt
-npm run cf-typegen
-```
+### Endpoints
 
-Pass the `CloudflareBindings` as generics when instantiating `Hono`:
-
-```ts
-// src/index.ts
-const app = new Hono<{ Bindings: CloudflareBindings }>();
-```
+| Path          | Description                    |
+|---------------|--------------------------------|
+| `GET /healthz`| Health check                   |
+| `GET /spec`   | OpenAPI 3.0 JSON               |
+| `GET /docs`   | Scalar UI (reads OpenAPI spec) |

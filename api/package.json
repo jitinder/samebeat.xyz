@@ -6,16 +6,18 @@
 		"deploy": "wrangler deploy --minify",
 		"cf-typegen": "wrangler types --env-interface CloudflareBindings",
 		"check-types": "tsc --noEmit",
-		"lint": "eslint ."
+		"lint": "eslint .",
+		"test": "vitest run",
+		"test:watch": "vitest --watch"
 	},
 	"dependencies": {
-		"@hono/zod-openapi": "^0.18.4",
-		"@scalar/hono-api-reference": "^0.5.171",
+		"@hono/zod-openapi": "^1.4.0",
+		"@scalar/hono-api-reference": "^0.10.20",
 		"hono": "^4.12.23",
-		"zod": "^3.25.56"
+		"zod": "^4.4.3"
 	},
 	"devDependencies": {
-		"typescript": "^5.8.3",
-		"wrangler": "^4.4.0"
+		"typescript": "^6.0.3",
+		"wrangler": "^4.97.0"
 	}
 }
