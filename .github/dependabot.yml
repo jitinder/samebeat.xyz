@@ -1,6 +1,6 @@
 version: 2
 updates:
-  # Root minor/patch updates (3+ days after release)
+  # Root workspace
   - package-ecosystem: npm
     directory: "/"
     schedule:
@@ -10,27 +10,6 @@ updates:
     open-pull-requests-limit: 10
     allow:
       - dependency-type: production
-        update-types:
-          - "minor"
-          - "patch"
-    commit-message:
-      prefix: "chore(deps):"
-    rebase-strategy: auto
-    pull-request-branch-name:
-      separator: "/"
-
-  # Root major updates (7+ days after release)
-  - package-ecosystem: npm
-    directory: "/"
-    schedule:
-      interval: weekly
-      day: monday
-      time: "07:00"
-    open-pull-requests-limit: 5
-    allow:
-      - dependency-type: production
-        update-types:
-          - "major"
     commit-message:
       prefix: "chore(deps):"
     rebase-strategy: auto
@@ -38,7 +17,6 @@ updates:
       separator: "/"
     labels:
       - "dependencies"
-      - "breaking-change"
 
   # Web workspace
   - package-ecosystem: npm
@@ -47,16 +25,16 @@ updates:
       interval: weekly
       day: monday
       time: "07:00"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 10
     allow:
       - dependency-type: production
-        update-types:
-          - "minor"
-          - "patch"
-          - "major"
     commit-message:
       prefix: "chore(deps, web):"
     rebase-strategy: auto
+    pull-request-branch-name:
+      separator: "/"
+    labels:
+      - "dependencies"
 
   # API workspace
   - package-ecosystem: npm
@@ -65,13 +43,13 @@ updates:
       interval: weekly
       day: monday
       time: "07:00"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 10
     allow:
       - dependency-type: production
-        update-types:
-          - "minor"
-          - "patch"
-          - "major"
     commit-message:
       prefix: "chore(deps, api):"
     rebase-strategy: auto
+    pull-request-branch-name:
+      separator: "/"
+    labels:
+      - "dependencies"
