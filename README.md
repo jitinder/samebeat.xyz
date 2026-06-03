@@ -42,3 +42,4 @@ If you want to contribute to this project or raise a feature/bug request, please
 - [TypeScript](https://www.typescriptlang.org/) for static type checking
 - [ESLint](https://eslint.org/) for code linting
 - [Prettier](https://prettier.io) for code formatting
+- [Vitest](https://vitest.dev/) for testing
